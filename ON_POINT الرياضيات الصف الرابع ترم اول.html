@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<title>ON POINT ✔ | مراجعة رياضيات - v5 (بدون تايمر)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+  :root{
+    --primary:#0B4FA2;
+    --bg:#eef3ff;
+    --card:#fff;
+    --shadow:0 6px 18px rgba(0,0,0,.15);
+    --ok:#2ECC71;
+    --bad:#E74C3C;
+    --ans:#4DA3FF;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:var(--bg);
+  }
+  .container{
+    max-width:820px;
+    margin:auto;
+    padding:16px;
+  }
+  .card{
+    background:var(--card);
+    border-radius:18px;
+    padding:20px;
+    box-shadow:var(--shadow);
+  }
+  .hidden{display:none !important;}
+
+  h1{
+    text-align:center;
+    color:var(--primary);
+    margin:8px 0 2px;
+  }
+  .subtitle{
+    text-align:center;
+    font-size:14px;
+    color:#555;
+    margin:0 0 14px;
+  }
+  .row{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    margin:10px 0;
+  }
+  .pill{
+    background:#f3f6ff;
+    border:1px solid #dfe7ff;
+    color:#20304a;
+    padding:8px 12px;
+    border-radius:999px;
+    font-size:13px;
+  }
+
+  .progress{
+    height:10px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+    margin:10px 0;
+  }
+  .progress span{
+    display:block;
+    height:100%;
+    width:0%;
+    background:var(--primary);
+    transition:width .25s ease;
+  }
+
+  .timer{
+    text-align:center;
+    font-size:18px;
+    margin:8px 0 0;
+    font-weight:700;
+  }
+
+  .question{
+    text-align:center;
+    font-size:20px;
+    margin:16px 0 10px;
+    line-height:1.6;
+  }
+
+  .diagram{
+    border:1px dashed #aaa;
+    border-radius:10px;
+    padding:10px;
+    margin:10px 0 12px;
+    text-align:center;
+    font-size:14px;
+    color:#444;
+  }
+
+  #answers{margin-top:6px}
+  .answer{
+    background:var(--ans);
+    color:#fff;
+    padding:12px;
+    border-radius:14px;
+    margin:8px 0;
+    text-align:center;
+    cursor:pointer;
+    user-select:none;
+    transition: transform .08s ease, opacity .08s ease;
+  }
+  .answer:hover{opacity:.90; transform:scale(1.02);}
+  .answer.correct{background:var(--ok)}
+  .answer.wrong{background:var(--bad)}
+  .answer.disabled{opacity:.75; cursor:default; transform:none;}
+
+  .btn{
+    width:100%;
+    padding:12px 14px;
+    border:none;
+    border-radius:14px;
+    background:var(--primary);
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+  }
+  .btn.secondary{
+    background:#2c3e50;
+  }
+  .input{
+    width:100%;
+    padding:12px 14px;
+    border-radius:14px;
+    border:1px solid #d6d6d6;
+    font-size:16px;
+    outline:none;
+  }
+  .note{
+    text-align:center;
+    font-size:13px;
+    color:#666;
+    margin-top:10px;
+    line-height:1.5;
+  }
+  .big{
+    text-align:center;
+    font-size:24px;
+    font-weight:800;
+    margin:6px 0 10px;
+    color:#1b2a44;
+  }
+  .scorebox{
+    background:#f7f9ff;
+    border:1px solid #e4ebff;
+    border-radius:16px;
+    padding:14px;
+    text-align:center;
+    margin:12px 0;
+  }
+  .scorebox .n{
+    font-size:30px;
+    font-weight:900;
+    color:#111;
+  }
+  .footer{
+    text-align:center;
+    font-size:13px;
+    color:#555;
+    margin-top:14px;
+    line-height:1.5;
+  }
+  .footer a{
+    color:#1877F2;
+    text-decoration:none;
+  }
+
+  /* تحسين عرض الأرقام والعمليات (LTR داخل صفحة RTL) */
+  .ltr{
+    direction:ltr;
+    unicode-bidi:bidi-override;
+    display:inline-block;
+  }
+  .plaintext{
+    unicode-bidi:plaintext;
+  }
+
+  /* ====== مخططات/جداول محسّنة ====== */
+  .diagram{background:#f9fbff}
+  .diagram .barRow{display:flex; justify-content:center; gap:8px; margin:6px 0; flex-wrap:wrap;}
+  .diagram .box{
+    padding:8px 12px;
+    border:2px solid var(--primary);
+    border-radius:10px;
+    background:#f7f9ff;
+    font-weight:800;
+    min-width:70px;
+  }
+  .diagram .unknown{background:#ffeaa7;}
+  .diagram .label{font-size:13px; color:#444; margin-top:6px}
+  .diagram .shape{
+    display:inline-block;
+    border:2px solid var(--primary);
+    border-radius:12px;
+    padding:10px 14px;
+    background:#ffffff;
+    min-width:220px;
+  }
+  .diagram .shape .dim{display:flex; justify-content:space-between; gap:10px; font-weight:800}
+  .diagram .miniTable{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    overflow:hidden;
+    border-radius:12px;
+    border:1px solid #dfe7ff;
+    background:#fff;
+    margin-top:6px;
+  }
+  .diagram .miniTable td, .diagram .miniTable th{
+    padding:8px 10px;
+    border-bottom:1px solid #eef2ff;
+    font-size:14px;
+    text-align:center;
+  }
+  .diagram .miniTable tr:last-child td{border-bottom:none;}
+  .diagram .miniTable th{background:#f3f6ff; font-weight:800;}
+  .diagram .hint{font-size:13px; color:#555; margin-top:6px}
+  .question{font-size:22px; font-weight:800;}
+  .answer{min-height:48px;}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- شاشة البداية -->
+  <div class="card" id="startCard">
+    <h1>ON POINT ✔</h1>
+    <div class="subtitle">الصف الرابع الابتدائي – رياضيات</div>
+
+    <div class="big">اكتب اسمك وابدأ التحدّي 💪</div>
+    <input id="studentName" class="input" placeholder="اسم الطالب" maxlength="30" />
+
+    <div class="note">✅ بدون مؤقت — عدد الأسئلة: <b>100</b> (4 تحديات × 25 سؤال)</div>
+    <button class="btn" id="startBtn">ابدأ الآن</button>
+
+    <div class="footer">
+      جميع الحقوق محفوظة لصفحة ON POINT ✔<br>
+      <a href="https://www.facebook.com/profile.php?id=61584780063774" target="_blank">الذهاب إلى صفحتنا على فيس بوك</a>
+    </div>
+  </div>
+
+  <!-- شاشة اللعب -->
+  <div class="card hidden" id="quizCard">
+    <h1>ON POINT ✔</h1>
+    <div class="subtitle" id="welcomeLine">مرحبًا 👋</div>
+
+    <div class="row">
+      <div class="pill" id="challengeInfo">التحدي 1 من 4</div>
+      <div class="pill" id="questionInfo">السؤال 1 من 25</div>
+      <div class="pill" id="totalInfo">إجمالي: 1 من 100</div>
+      <div class="pill" id="scoreInfo">درجتك: 0 / 100</div>
+    </div>
+
+    <div class="progress" title="تقدم التحدي"><span id="barChallenge"></span></div>
+    <div class="progress" title="تقدم المراجعة"><span id="barTotal"></span></div>
+
+    <div class="timer" id="timer">⏱️ 30</div>
+
+    <div class="question" id="question">...</div>
+    <div class="diagram hidden" id="diagram"></div>
+    <div id="answers"></div>
+
+    <div class="footer">
+      جميع الحقوق محفوظة لصفحة ON POINT ✔<br>
+      <a href="https://www.facebook.com/profile.php?id=61584780063774" target="_blank">الذهاب إلى صفحتنا على فيس بوك</a>
+    </div>
+  </div>
+
+  <!-- شاشة انتقال بعد كل 25 سؤال -->
+  <div class="card hidden" id="breakCard">
+    <h1>ON POINT ✔</h1>
+    <div class="subtitle" id="breakTitle">أحسنت 👏</div>
+
+    <div class="big" id="breakMsg">هنكمل يا نجم ولا هتكسل؟ 😄</div>
+
+    <div class="scorebox">
+      <div>درجة التحدي</div>
+      <div class="n" id="challengeScoreLine">0 / 25</div>
+      <div style="margin-top:8px">المجموع الكلي</div>
+      <div class="n" id="totalScoreLine">0 / 100</div>
+    </div>
+
+    <button class="btn" id="continueBtn">نكمل التحدّي اللي بعده 🔥</button>
+    <button class="btn secondary" id="restartBtn1">إعادة من البداية</button>
+
+    <div class="footer">
+      جميع الحقوق محفوظة لصفحة ON POINT ✔<br>
+      <a href="https://www.facebook.com/profile.php?id=61584780063774" target="_blank">الذهاب إلى صفحتنا على فيس بوك</a>
+    </div>
+  </div>
+
+  <!-- شاشة النهاية -->
+  <div class="card hidden" id="finalCard">
+    <h1>ON POINT ✔</h1>
+    <div class="subtitle">نهاية المراجعة 🎉</div>
+
+    <div class="big" id="finalMsg">برافو عليك!</div>
+
+    <div class="scorebox">
+      <div>درجتك النهائية</div>
+      <div class="n" id="finalScore">0 / 100</div>
+    </div>
+
+    <button class="btn" id="restartBtn2">إعادة اللعب</button>
+
+    <div class="footer">
+      جميع الحقوق محفوظة لصفحة ON POINT ✔<br>
+      <a href="https://www.facebook.com/profile.php?id=61584780063774" target="_blank">الذهاب إلى صفحتنا على فيس بوك</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ====== الأسئلة (بدون تعديل نهائي في المحتوى) ====== */
+let questions = [
+
+/* 1 */
+{
+  q: "القيمة المكانية للرقم 7 في العدد 17,325,130 هي ………",
+  a: ["آلاف","عشرات الألوف","ملايين","عشرات الملايين"],
+  c: 2,
+  diagram: ""
+},
+
+/* 2 */
+{
+  q: "العدد 1 مليار و 235 مليونًا و 127 بالصيغة القياسية =",
+  a: ["1,235,000,127","1,235,127","1,272,351","1,235,127,000"],
+  c: 0,
+  diagram: ""
+},
+
+/* 3 */
+{
+  q: "إذا كان 35,741 − y = 7,425 فإن y =",
+  a: ["15,730","40,213","43,166","28,316"],
+  c: 3,
+  diagram: ""
+},
+
+/* 4 */
+{
+  q: "9 أمتار ، 15 سم = ............ سم",
+  a: ["915","9,015","9,150","1,915"],
+  c: 0,
+  diagram: `<table class="miniTable">
+  <tr><th>متر</th><th>سم</th></tr>
+  <tr><td><span class="ltr">9 m</span></td><td><span class="ltr">900 cm</span></td></tr>
+  <tr><td><span class="ltr">15 cm</span></td><td><span class="ltr">15 cm</span></td></tr>
+</table>
+<div class="hint">نجمع: <span class="ltr">900 + 15</span></div>`
+},
+
+/* 5 */
+{
+  q: "24 ÷ 3 = ............",
+  a: ["8","9","7 والباقي 1","6 والباقي 2"],
+  c: 0,
+  diagram: ""
+},
+
+/* 6 */
+{
+  q: "يوم ، 5 ساعات = ............ ساعة",
+  a: ["29","65","15","35"],
+  c: 0,
+  diagram: `<table class="miniTable">
+  <tr><th>اليوم</th><th>بالساعات</th></tr>
+  <tr><td><span class="ltr">1</span></td><td><span class="ltr">24</span></td></tr>
+  <tr><td><span class="ltr">+ 5 ساعات</span></td><td><span class="ltr">+ 5</span></td></tr>
+</table>`
+},
+
+/* 7 */
+{
+  q: "18,000 سم = ............ متر",
+  a: ["180","18","1,800","810"],
+  c: 0,
+  diagram: ""
+},
+
+/* 8 */
+{
+  q: "علبة عصير سعتها 1 لتر و 50 مل فإن سعتها بالملليترات =",
+  a: ["150","1,500","15,000","1,050"],
+  c: 3,
+  diagram: `<table class="miniTable">
+  <tr><th>لتر</th><th>مل</th></tr>
+  <tr><td><span class="ltr">1 L</span></td><td><span class="ltr">1000 mL</span></td></tr>
+  <tr><td><span class="ltr">+ 50 mL</span></td><td><span class="ltr">+ 50</span></td></tr>
+</table>`
+},
+
+/* 9 */
+{
+  q: "زجاجة حليب سعتها لتران ، شربت ريتاج منها 1,250 مل ، فإن مقدار الحليب المتبقي = .... مل",
+  a: ["850","2,000","3,250","750"],
+  c: 3,
+  diagram: `<table class="miniTable">
+  <tr><th>السعة الكلية</th><th>المشروب</th><th>المتبقي</th></tr>
+  <tr>
+    <td><span class="ltr">2 L = 2000 mL</span></td>
+    <td><span class="ltr">1250 mL</span></td>
+    <td><span class="ltr">2000 − 1250</span></td>
+  </tr>
+</table>`
+},
+
+/* 10 */
+{
+  q: "قيمة الرقم 7 في العدد 7,050,180 هي ............",
+  a: ["ملايين","7,000","7,000,000","70,000,000"],
+  c: 2,
+  diagram: ""
+},
+
+/* 11 */
+{
+  q: "بدأ عمر في حل مسألة الطرح المقابلة، ما الخطوة التالية التي يقوم بها؟",
+  a: ["طرح 8 من 3 في خانة العشرات","جمع 3 و 8 في خانة العشرات","إعادة تسمية المئات ثم يجمع 8 و 13","إعادة تسمية المئات ثم يطرح 8 من 13"],
+  c: 3,
+  diagram: "737 − 484 = 253 (إعادة تسمية)"
+},
+
+/* 12 */
+{
+  q: "5 ساعات ، 20 دقيقة = ............ دقيقة",
+  a: ["25","250","320","620"],
+  c: 2,
+  diagram: `<table class="miniTable">
+  <tr><th>ساعات</th><th>بالدقائق</th></tr>
+  <tr><td><span class="ltr">5 h</span></td><td><span class="ltr">300</span></td></tr>
+  <tr><td><span class="ltr">+ 20 min</span></td><td><span class="ltr">+ 20</span></td></tr>
+</table>`
+},
+
+/* 13 */
+{
+  q: "باقي قسمة 82 ÷ 9 هو ............",
+  a: ["9","8","1","0"],
+  c: 2,
+  diagram: ""
+},
+
+/* 14 */
+{
+  q: "9 كجم ، 350 جم = ............ جم",
+  a: ["359","9,350","935","93,500"],
+  c: 1,
+  diagram: `<table class="miniTable">
+  <tr><th>كجم</th><th>جم</th></tr>
+  <tr><td><span class="ltr">9 kg</span></td><td><span class="ltr">9000 g</span></td></tr>
+  <tr><td><span class="ltr">+ 350 g</span></td><td><span class="ltr">+ 350</span></td></tr>
+</table>`
+},
+
+/* 15 */
+{
+  q: "الصيغة الممتدة للعدد 309,602 هي ............",
+  a: ["3,000 + 900 + 60 + 2","30,000 + 9,000 + 600 + 2","300,000 + 9,000 + 600 + 2","300,000 + 9,000 + 60 + 2"],
+  c: 2,
+  diagram: ""
+},
+
+/* 16 */
+{
+  q: "العدد 4,865 ≈ ............ (لأقرب ألف)",
+  a: ["4,000","5,000","4,900","1,000"],
+  c: 1,
+  diagram: ""
+},
+
+/* 17 */
+{
+  q: "(9×1,000,000) + (6×100,000) + (3×1,000) + (5×10) = ............",
+  a: ["9,635","906,350","9,603,050","963,050"],
+  c: 2,
+  diagram: ""
+},
+
+/* 18 */
+{
+  q: "إذا كان خارج القسمة 5 والمقسوم عليه 4 وباقي القسمة 2 فإن المقسوم هو ............",
+  a: ["10","12","14","22"],
+  c: 3,
+  diagram: ""
+},
+
+/* 19 */
+{
+  q: "423 سم = ............",
+  a: ["23 م ، 4 سم","42 م ، 3 سم","4 م ، 23 سم","3 م ، 42 سم"],
+  c: 2,
+  diagram: `<table class="miniTable">
+  <tr><th>سم</th><th>م + سم</th></tr>
+  <tr><td><span class="ltr">423</span></td><td><span class="ltr">4 m 23 cm</span></td></tr>
+</table>
+<div class="hint">لأن <span class="ltr">100 cm = 1 m</span></div>`
+},
+
+/* 20 */
+{
+  q: "ما الصيغة القياسية للعدد: ثمانية عشر مليونًا وستمائة وخمسة آلاف ؟",
+  a: ["18,605,000","81,605,000","18,605","60,518"],
+  c: 0,
+  diagram: ""
+},
+
+/* 21 */
+{
+  q: "العدد 34,089 ≈ 30,000 لأقرب ............",
+  a: ["ألف","عشرة آلاف","مائة ألف","مليون"],
+  c: 1,
+  diagram: ""
+},
+
+/* 22 */
+{
+  q: "إذا كان عدد سكان إحدى الدول 56,724,033 فإن القيمة المكانية للرقم 7 هي ............",
+  a: ["آلاف","مئات الآلاف","ملايين","عشرات الملايين"],
+  c: 1,
+  diagram: ""
+},
+
+/* 23 */
+{
+  q: "في النموذج الشريطي المقابل، فإن قيمة المجهول X",
+  a: ["4,310","10,930","3,930","3,310"],
+  c: 3,
+  diagram: `<div class="barRow">
+  <div class="box"><span class="ltr">9,545</span></div>
+</div>
+<div class="barRow">
+  <div class="box"><span class="ltr">6,235</span></div>
+  <div class="box unknown"><span class="ltr">X</span></div>
+</div>
+<div class="label">نموذج شريطي: الكل = 9,545 و الأجزاء = 6,235 + X</div>`
+},
+
+/* 24 */
+{
+  q: "13 لترًا و 30 مل = ............ مل",
+  a: ["1,330","13,030","3,013","43"],
+  c: 1,
+  diagram: `<table class="miniTable">
+  <tr><th>لتر</th><th>مل</th></tr>
+  <tr><td><span class="ltr">13 L</span></td><td><span class="ltr">13000 mL</span></td></tr>
+  <tr><td><span class="ltr">+ 30 mL</span></td><td><span class="ltr">+ 30</span></td></tr>
+</table>`
+},
+
+/* 25 */
+{
+  q: "أي العمليات الآتية يساوي العدد 6 ؟",
+  a: ["24 ÷ 6 − 2","3 × 1 + 1","12 ÷ 6 + 3","18 − 3 × 4"],
+  c: 3,
+  diagram: ""
+},
+
+/* 26 */
+{
+  q: "من وحدات قياس الوقت ............",
+  a: ["اللتر","الكيلومتر","اليوم","الجرام"],
+  c: 2,
+  diagram: ""
+},
+
+/* 27 */
+{
+  q: "8 أطنان = ............ كجم",
+  a: ["80","8,000","800","88"],
+  c: 1,
+  diagram: ""
+},
+
+/* 28 */
+{
+  q: "616 − 250 = ............",
+  a: ["369","857","366","435"],
+  c: 2,
+  diagram: ""
+},
+
+/* 29 */
+{
+  q: "10 أيام = ............ ساعة",
+  a: ["24","240","60","600"],
+  c: 1,
+  diagram: `<table class="miniTable">
+  <tr><th>أيام</th><th>ساعات</th></tr>
+  <tr><td><span class="ltr">10</span></td><td><span class="ltr">10 × 24</span></td></tr>
+</table>`
+},
+
+/* 30 */
+{
+  q: "المليار هو أصغر عدد مكون من ............ أرقام",
+  a: ["7","8","9","10"],
+  c: 3,
+  diagram: ""
+},
+
+/* 31 */
+{
+  q: "450 = 45 ............",
+  a: ["عشرة","مائة","ألف","غير ذلك"],
+  c: 0,
+  diagram: ""
+},
+
+/* 32 */
+{
+  q: "أي المعادلات التالية يعبر عن النموذج الشريطي المقابل؟",
+  a: ["X = 300 − 200","X = 300 + 200","300 + X = 200","X + 200 = 300"],
+  c: 3,
+  diagram: `<div class="barRow">
+  <div class="box"><span class="ltr">200</span></div>
+  <div class="box unknown"><span class="ltr">X</span></div>
+</div>
+<div class="barRow">
+  <div class="box"><span class="ltr">300</span></div>
+</div>
+<div class="label">الكُل = 300، جزء معلوم = 200، جزء مجهول = X</div>`
+},
+
+/* 33 */
+{
+  q: "لإيجاد ناتج: 2 × (16 − 8) + 7 يجب إجراء عملية ............ أولًا",
+  a: ["القسمة","الضرب","الجمع","الطرح"],
+  c: 3,
+  diagram: ""
+},
+
+/* 34 */
+{
+  q: "في المعادلة: 930 = 710 + a فإن قيمة a = ............",
+  a: ["220","225","230","325"],
+  c: 0,
+  diagram: ""
+},
+
+/* 35 */
+{
+  q: "لكتابة 50 مم بالسنتيمترات ............",
+  a: ["نضرب في 10","نقسم على 10","نجمع 10","نطرح 10"],
+  c: 1,
+  diagram: `<table class="miniTable">
+  <tr><th>مم</th><th>سم</th></tr>
+  <tr><td><span class="ltr">10 mm</span></td><td><span class="ltr">1 cm</span></td></tr>
+  <tr><td><span class="ltr">50 mm</span></td><td><span class="ltr">50 ÷ 10</span></td></tr>
+</table>`
+},
+
+/* 36 */
+{
+  q: "الوحدة المناسبة لقياس كتلة سلسلة ذهبية هي ............",
+  a: ["المتر","الكيلومتر","الكيلوجرام","الجرام"],
+  c: 3,
+  diagram: ""
+},
+
+/* 37 */
+{
+  q: "ساعة وربع الساعة = ............ دقيقة",
+  a: ["75","60","90","120"],
+  c: 0,
+  diagram: ""
+},
+
+/* 38 */
+{
+  q: "14 يومًا ، و 4 أسابيع = ............ أسابيع",
+  a: ["3","4","18","6"],
+  c: 3,
+  diagram: ""
+},
+
+/* 39 */
+{
+  q: "الوقت 8 : 25 بعد 45 دقيقة يصبح ............",
+  a: ["8 : 25","9 : 10","8 : 70","7 : 40"],
+  c: 1,
+  diagram: ""
+},
+
+/* 40 */
+{
+  q: "25 × 0 = ............",
+  a: ["صفر","25","250","205"],
+  c: 0,
+  diagram: ""
+},
+
+/* 41 */
+{
+  q: "مستطيل طوله 4 سم ، وعرضه نصف طوله ، فإن محيطه = ............ سم",
+  a: ["6","8","12","24"],
+  c: 2,
+  diagram: `<div class="shape">
+  <div class="dim"><span>الطول</span><span class="ltr">4 cm</span></div>
+  <div class="dim"><span>العرض</span><span class="ltr">2 cm</span></div>
+</div>
+<div class="label">المحيط = 2 × (الطول + العرض)</div>`
+},
+
+/* 42 */
+{
+  q: "العدد الأولي الذي مجموع عوامله 12 هو ............",
+  a: ["9","11","13","7"],
+  c: 1,
+  diagram: ""
+},
+
+/* 43 */
+{
+  q: "5 × 2 − (12 ÷ 4) = ............",
+  a: ["7","10","6","9"],
+  c: 0,
+  diagram: ""
+},
+
+/* 44 */
+{
+  q: "عدد يساوي 4 أضعاف العدد 3 هو ............",
+  a: ["12","1","7","21"],
+  c: 0,
+  diagram: ""
+},
+
+/* 45 */
+{
+  q: "المخطط الشريطي ( 8 | 8 | 8 | 8 ) يمثل ............",
+  a: ["4 + 8","8 + 4","4 × 8","8 × 5"],
+  c: 2,
+  diagram: `<div class="barRow">
+  <div class="box"><span class="ltr">8</span></div>
+  <div class="box"><span class="ltr">8</span></div>
+  <div class="box"><span class="ltr">8</span></div>
+  <div class="box"><span class="ltr">8</span></div>
+</div>
+<div class="label">٤ أجزاء متساوية، قيمة كل جزء = 8</div>`
+},
+
+/* 46 */
+{
+  q: "6 أمثال العدد 10 = 10 أمثال العدد ............",
+  a: ["6","60","600","16"],
+  c: 0,
+  diagram: ""
+},
+
+/* 47 */
+{
+  q: "النموذج المقابل يوضح حاصل ضرب 5 × 43 فإن قيمة المجهول a = ............",
+  a: ["5","15","8","25"],
+  c: 1,
+  diagram: `<div class="barRow">
+  <div class="box"><span class="ltr">5 × (40 + 3)</span></div>
+</div>
+<div class="barRow">
+  <div class="box"><span class="ltr">200</span></div>
+  <div class="box unknown"><span class="ltr">a</span></div>
+</div>
+<div class="label">تفكيك: 5×40 = 200 و 5×3 = a</div>`
+},
+
+/* 48 */
+{
+  q: "العامل المشترك الأكبر للعددين 18 ، 24 هو ............",
+  a: ["2","3","6","72"],
+  c: 2,
+  diagram: ""
+},
+
+/* 49 */
+{
+  q: "المضاعف المشترك للأعداد (5 ، 4 ، 3) هو ............",
+  a: ["20","12","40","60"],
+  c: 3,
+  diagram: ""
+},
+
+/* 50 */
+{
+  q: "العنصر المحايد الضربي مضاف إليه 8 = ............",
+  a: ["صفر","8","9","غير ذلك"],
+  c: 1,
+  diagram: ""
+},
+
+/* 51 */
+{
+  q: "إذا كان 5 × A = 500 فإن A = ............",
+  a: ["5","10","20","100"],
+  c: 3,
+  diagram: ""
+},
+
+/* 52 */
+{
+  q: "7 × ............ = (7 × 8) + (7 × 10)",
+  a: ["8","10","18","80"],
+  c: 2,
+  diagram: ""
+},
+
+/* 53 */
+{
+  q: "العدد ............ هو عدد متعدد العوامل",
+  a: ["11","13","17","18"],
+  c: 3,
+  diagram: ""
+},
+
+/* 54 */
+{
+  q: "5 × (100 + 10 + 1) = 5 × ............",
+  a: ["1","10","100","111"],
+  c: 3,
+  diagram: ""
+},
+
+/* 55 */
+{
+  q: "300 مائة = ............",
+  a: ["300","3,000","30,000","300,000"],
+  c: 2,
+  diagram: ""
+},
+
+/* 56 */
+{
+  q: "20 × 6 = ............ × 20",
+  a: ["2","4","6","20"],
+  c: 2,
+  diagram: ""
+},
+
+/* 57 */
+{
+  q: "مجموع عوامل العدد 8 يساوي ............",
+  a: ["9","10","15","7"],
+  c: 2,
+  diagram: ""
+},
+
+/* 58 */
+{
+  q: "5 هو أحد عوامل الأعداد التي رقم آحادها ............",
+  a: ["0","5","0 أو 5","غير ذلك"],
+  c: 2,
+  diagram: ""
+},
+
+/* 59 */
+{
+  q: "أي مما يلي يمثل خاصية المحايد الضربي ؟",
+  a: ["1 × 5 = 5","2 × 3 = 3 × 2","3 × 0 = 0","3 + 0 = 3"],
+  c: 0,
+  diagram: ""
+},
+
+/* 60 */
+{
+  q: "(3 × 200) + (3 × 50) + (3 × 7) ............ 249",
+  a: ["<"," >", "=","غير ذلك"],
+  c: 1,
+  diagram: ""
+},
+
+/* 61 */
+{
+  q: "أي مما يلي ليس مضاعفًا للعدد 4 ؟",
+  a: ["4","12","16","14"],
+  c: 3,
+  diagram: ""
+},
+
+/* 62 */
+{
+  q: "ما العامل المشترك الأكبر للعددين 5 ، 10 ؟",
+  a: ["2","5","6","10"],
+  c: 1,
+  diagram: ""
+},
+
+/* 63 */
+{
+  q: "إذا كان C × 20 = 20 × 9 فإن C = ............",
+  a: ["9","20","180","1"],
+  c: 0,
+  diagram: ""
+},
+
+/* 64 */
+{
+  q: "مربع طول ضلعه 6 سم فإن مساحته = ............ سم²",
+  a: ["12","24","30","36"],
+  c: 3,
+  diagram: `<div class="shape">
+  <div class="dim"><span>مربع ضلع</span><span class="ltr">6 cm</span></div>
+</div>
+<div class="label">المساحة = الضلع × الضلع</div>`
+},
+
+/* 65 */
+{
+  q: "إذا كان 12 = 288 ÷ 24 فإن المقسوم عليه هو ............",
+  a: ["12","24","288","2"],
+  c: 1,
+  diagram: ""
+},
+
+/* 66 */
+{
+  q: "عدد عوامل العدد 9 ............ عوامل",
+  a: ["1","2","3","4"],
+  c: 2,
+  diagram: ""
+},
+
+/* 67 */
+{
+  q: "مستطيل طوله L وعرضه W فإن محيطه = ............",
+  a: ["L + W","W × L","2 × (L + W)","(2 + L) × W"],
+  c: 2,
+  diagram: ""
+},
+
+/* 68 */
+{
+  q: "مسألة القسمة التي تطابق نموذج مساحة المستطيل المقابل هي ............",
+  a: ["1,760 ÷ 5 = 352","1,764 ÷ 5 = 352","1,750 ÷ 5 = 352","1,764 ÷ 5 = 352 (الباقي 4)"],
+  c: 3,
+  diagram: `<div class="barRow">
+  <div class="box"><span class="ltr">1500</span></div>
+  <div class="box"><span class="ltr">250</span></div>
+  <div class="box"><span class="ltr">10</span></div>
+  <div class="box"><span class="ltr">4</span></div>
+</div>
+<div class="hint">القسمة على <span class="ltr">5</span> تعني توزيع (1500 + 250 + 10 + 4) على 5 بالتدريج.</div>`
+},
+
+/* 69 */
+{
+  q: "27 تساوي ............ أمثال 9",
+  a: ["7","5","3","18"],
+  c: 2,
+  diagram: ""
+},
+
+/* 70 */
+{
+  q: "مساحة المستطيل المقابل = ............",
+  a: ["10 م²","10 م","14 م","14 سم²"],
+  c: 0,
+  diagram: `<div class="shape">
+  <div class="dim"><span>طول</span><span class="ltr">5 m</span></div>
+  <div class="dim"><span>عرض</span><span class="ltr">2 m</span></div>
+</div>
+<div class="label">مساحة المستطيل = الطول × العرض</div>`
+},
+
+/* 71 */
+{
+  q: "أصغر عدد أولي فردي هو ............",
+  a: ["0","1","2","3"],
+  c: 3,
+  diagram: ""
+},
+
+/* 72 */
+{
+  q: "4 × 6 = ............",
+  a: ["6 + 6 + 6 + 6","6 × 6 × 6","4 + 4 + 4 + 4","4 × 4 × 4"],
+  c: 0,
+  diagram: ""
+},
+
+/* 73 */
+{
+  q: "إذا كان B = 8 × 5 فإن B = ............",
+  a: ["40","8","3","64"],
+  c: 0,
+  diagram: ""
+},
+
+/* 74 */
+{
+  q: "المعادلة M × 3 = 18 تمثل المقارنة ............",
+  a: ["18 تساوي 6 أضعاف M","3 تساوي 18 ضعف M","18 تساوي 3 أضعاف M","M تساوي 3 أضعاف 18"],
+  c: 2,
+  diagram: ""
+},
+
+/* 75 */
+{
+  q: "مربع محيطه 20 سم فإن مساحته = ............ سم²",
+  a: ["4","5","25","9"],
+  c: 2,
+  diagram: ""
+},
+
+/* 76 */
+{
+  q: "الأعداد ( 1 ، 2 ، 4 ، 5 ، 10 ، 20 ) هي عوامل العدد ............",
+  a: ["4","5","10","20"],
+  c: 3,
+  diagram: ""
+},
+
+/* 77 */
+{
+  q: "............. هو مضاعف مشترك للعددين 5 ، 6",
+  a: ["11","10","60","36"],
+  c: 2,
+  diagram: ""
+},
+
+/* 78 */
+{
+  q: "المعادلة التي تعبر عن الجملة العددية ( 12 يساوي 3 أضعاف m ) هي ............",
+  a: ["12 = 3 × m","m = 3 × 12","3 = 12 × m","m = 36 × 3"],
+  c: 0,
+  diagram: ""
+},
+
+/* 79 */
+{
+  q: "العدد 18 هو مضاعف للعددين 6 و ............",
+  a: ["4","5","3","7"],
+  c: 2,
+  diagram: ""
+},
+
+/* 80 */
+{
+  q: "( 8 × 5 ) × 4 = ............ × 4",
+  a: ["16","20","40","24"],
+  c: 2,
+  diagram: ""
+},
+
+/* 81 */
+{
+  q: "إذا كان 21 = 7a فإن a = ............",
+  a: ["3","6","12","27"],
+  c: 0,
+  diagram: ""
+},
+
+/* 82 */
+{
+  q: "أي المعادلات الآتية يحقق خاصية الدمج في الضرب ؟",
+  a: ["0 × 21 = 0","(3 × 7) × 2 = 3 × (7 × 2)","6 × 4 = 4 × 6","(8 × 1) × 9 = 9 × (8 × 1)"],
+  c: 1,
+  diagram: ""
+},
+
+/* 83 */
+{
+  q: "(م.م.أ) للعددين 4 ، 20 هو ............",
+  a: ["2","4","6","20"],
+  c: 3,
+  diagram: ""
+},
+
+/* 84 */
+{
+  q: "مستطيل طوله 4 أمتار وعرضه 200 سنتيمتر ، فإن مساحته = ............ م²",
+  a: ["12","408","8","800"],
+  c: 2,
+  diagram: `<div class="shape">
+  <div class="dim"><span>طول</span><span class="ltr">4 m</span></div>
+  <div class="dim"><span>عرض</span><span class="ltr">200 cm = 2 m</span></div>
+</div>
+<div class="label">المساحة = 4 × 2</div>`
+},
+
+/* 85 */
+{
+  q: "700 تساوي ............ أمثال العدد 100",
+  a: ["10","7,000","7","1,000"],
+  c: 2,
+  diagram: ""
+},
+
+/* 86 */
+{
+  q: "العدد ............ هو أحد عوامل العدد 36",
+  a: ["7","6","11","24"],
+  c: 1,
+  diagram: ""
+},
+
+/* 87 */
+{
+  q: "أي الأعداد الآتية هو عدد أولي ؟",
+  a: ["12","1","0","11"],
+  c: 3,
+  diagram: ""
+},
+
+/* 88 */
+{
+  q: "مستطيل محيطه 18 سم ، وطوله 6 سم ، فإن عرضه = ............ سم",
+  a: ["12","8","3","9"],
+  c: 2,
+  diagram: `<table class="miniTable">
+  <tr><th>المعطى</th><th>القانون</th><th>النتيجة</th></tr>
+  <tr>
+    <td><span class="ltr">P = 18</span></td>
+    <td><span class="ltr">P = 2 × (L + W)</span></td>
+    <td><span class="ltr">18 = 2 × (6 + W)</span></td>
+  </tr>
+</table>
+<div class="hint">إذًا: <span class="ltr">9 = 6 + W</span> ⇒ <span class="ltr">W = 3</span></div>`
+},
+
+/* 89 */
+{
+  q: "المخطط الشريطي ( 4 | 4 | 4 | 4 | 4 ) يعبر عن أن العدد : ............ يساوي 5 أمثال العدد 4",
+  a: ["9","16","20","40"],
+  c: 2,
+  diagram: `<div class="barRow">
+  <div class="box"><span class="ltr">4</span></div>
+  <div class="box"><span class="ltr">4</span></div>
+  <div class="box"><span class="ltr">4</span></div>
+  <div class="box"><span class="ltr">4</span></div>
+  <div class="box"><span class="ltr">4</span></div>
+</div>
+<div class="label">٥ أجزاء متساوية، كل جزء = 4 ⇒ المجموع = 20</div>`
+},
+
+/* 90 */
+{
+  q: "العدد الأولي الذي يلي مباشرة العدد 11 هو ............",
+  a: ["12","7","13","19"],
+  c: 2,
+  diagram: ""
+},
+
+/* 91 */
+{
+  q: "العدد 50 يساوي 10 أمثال العدد ............",
+  a: ["10","5","15","1"],
+  c: 1,
+  diagram: ""
+},
+
+/* 92 */
+{
+  q: "محيط المربع الذي طول ضلعه S = ............",
+  a: ["S × S","S + 4","S × 4","S × 2 + 4"],
+  c: 2,
+  diagram: ""
+},
+
+/* 93 */
+{
+  q: "380 = 0 + 380 ( تسمى خاصية ............ )",
+  a: ["التوزيع","الإبدال","الدمج","المحايد الجمعي"],
+  c: 3,
+  diagram: ""
+},
+
+/* 94 */
+{
+  q: "عند تقريب العدد 367 لأقرب عشرة ، فإن الناتج = ............",
+  a: ["360","350","370","730"],
+  c: 2,
+  diagram: ""
+},
+
+/* 95 */
+{
+  q: "كل مما يأتي من خواص عملية الجمع ما عدا ............",
+  a: ["الدمج","الإبدال","التقدير","المحايد الجمعي"],
+  c: 2,
+  diagram: ""
+},
+
+/* 96 */
+{
+  q: "963 ÷ 3 = ............",
+  a: ["321","123","312","213"],
+  c: 0,
+  diagram: ""
+},
+
+/* 97 */
+{
+  q: "............. > 89,906",
+  a: ["100,513","89,099","87,958","89,145"],
+  c: 0,
+  diagram: ""
+},
+
+/* 98 */
+{
+  q: "60 × 30 = ............",
+  a: ["18","180","18,000","1,800"],
+  c: 3,
+  diagram: ""
+},
+
+/* 99 */
+{
+  q: "إذا كان 4 × 7 = 7 × 4 فإن ذلك يعبر عن خاصية ............",
+  a: ["الإبدال","الدمج","المحايد الضربي","التوزيع"],
+  c: 0,
+  diagram: ""
+},
+
+/* 100 */
+{
+  q: "50 ألفًا = ............ مائة",
+  a: ["50","500","5,000","50,000"],
+  c: 1,
+  diagram: ""
+}
+
+];
+
+/* ====== منطق اللعبة ====== */
+const PER_CHALLENGE = 25;
+const CHALLENGES = 4;
+const TOTAL = PER_CHALLENGE * CHALLENGES;
+const SECONDS_PER_Q = 30;
+const USE_TIMER = false; // true = بتايمر | false = بدون
+
+let student = "";
+let totalIndex = 0;          // 0..99
+let challengeIndex = 0;      // 0..3
+let inChallengeIndex = 0;    // 0..24
+let scoreTotal = 0;
+let scoreChallenge = 0;
+
+let time = SECONDS_PER_Q;
+let timer = null;
+let locked = false;
+
+function qs(id){ return document.getElementById(id); }
+
+function hasArabic(s){
+  return /[؀-ۿ]/.test(s || "");
+}
+function applyDir(el, text){
+  if(!el) return;
+  text = text || "";
+  if(!hasArabic(text)){
+    el.setAttribute("dir","ltr");
+    el.classList.add("ltr");
+    el.classList.remove("plaintext");
+  }else{
+    el.setAttribute("dir","rtl");
+    el.classList.remove("ltr");
+    el.classList.add("plaintext");
+  }
+}
+
+function showCard(which){
+  ["startCard","quizCard","breakCard","finalCard"].forEach(id=>{
+    qs(id).classList.add("hidden");
+  });
+  qs(which).classList.remove("hidden");
+}
+
+function resetAll(){
+  clearInterval(timer);
+  student = "";
+  totalIndex = 0;
+  challengeIndex = 0;
+  inChallengeIndex = 0;
+  scoreTotal = 0;
+  scoreChallenge = 0;
+  time = SECONDS_PER_Q;
+  locked = false;
+  qs("studentName").value = "";
+  showCard("startCard");
+}
+
+function startGame(){
+  const name = (qs("studentName").value || "").trim();
+  student = name.length ? name : "يا بطل";
+  qs("welcomeLine").innerText = "مرحبًا " + student + " 👋";
+  applyDir(qs("welcomeLine"), qs("welcomeLine").innerText);
+
+  totalIndex = 0;
+  challengeIndex = 0;
+  inChallengeIndex = 0;
+  scoreTotal = 0;
+  scoreChallenge = 0;
+
+  showCard("quizCard");
+  showQuestion();
+}
+
+function updateTopUI(){
+  qs("challengeInfo").innerText = "التحدي " + (challengeIndex+1) + " من " + CHALLENGES;
+  qs("questionInfo").innerText = "السؤال " + (inChallengeIndex+1) + " من " + PER_CHALLENGE;
+  qs("totalInfo").innerText = "إجمالي: " + (totalIndex+1) + " من " + TOTAL;
+  qs("scoreInfo").innerText = "درجتك: " + scoreTotal + " / " + TOTAL;
+
+  qs("barChallenge").style.width = (((inChallengeIndex+1)/PER_CHALLENGE)*100) + "%";
+  qs("barTotal").style.width = (((totalIndex+1)/TOTAL)*100) + "%";
+}
+
+function renderDiagram(text){
+  const d = qs("diagram");
+  const content = (text == null) ? "" : String(text);
+  if(content.trim().length){
+    d.classList.remove("hidden");
+    // لو المخطط مكتوب كـ HTML نعرضه كـ HTML، وإلا كنص عادي
+    if(content.includes("<")){
+      d.innerHTML = content;
+      d.setAttribute("dir","rtl");
+      d.classList.remove("ltr");
+      d.classList.add("plaintext");
+    }else{
+      d.innerText = content;
+      applyDir(d, content);
+    }
+  }else{
+    d.classList.add("hidden");
+    d.innerHTML = "";
+  }
+}
+
+function lockAnswers(){
+  locked = true;
+  document.querySelectorAll(".answer").forEach(a=>{
+    a.classList.add("disabled");
+    a.onclick = null;
+  });
+}
+
+function revealCorrect(){
+  const correctIdx = questions[totalIndex].c;
+  const nodes = document.querySelectorAll(".answer");
+  if(nodes[correctIdx]) nodes[correctIdx].classList.add("correct");
+}
+
+function showQuestion(){
+  if(totalIndex >= questions.length){
+    showFinal();
+    return;
+  }
+
+  locked = false;
+  updateTopUI();
+
+  qs("question").innerText = questions[totalIndex].q;
+  applyDir(qs("question"), questions[totalIndex].q);
+
+  renderDiagram(questions[totalIndex].diagram || "");
+
+  const ans = qs("answers");
+  ans.innerHTML = "";
+
+  questions[totalIndex].a.forEach((txt,idx)=>{
+    const d = document.createElement("div");
+    d.className = "answer";
+    d.innerText = txt;
+    applyDir(d, txt);
+    d.onclick = ()=>handleAnswer(idx, d);
+    ans.appendChild(d);
+  });
+
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timer);
+
+  if(!USE_TIMER){
+    qs("timer").classList.add("hidden");
+    return;
+  }
+  qs("timer").classList.remove("hidden");
+
+  time = SECONDS_PER_Q;
+  qs("timer").style.color = "#000";
+  qs("timer").innerText = "⏱️ " + time;
+
+  timer = setInterval(()=>{
+    time--;
+    qs("timer").innerText = "⏱️ " + time;
+
+    if(time <= 5) qs("timer").style.color = "#E74C3C";
+    else qs("timer").style.color = "#000";
+
+    if(time === 0){
+      clearInterval(timer);
+      onTimeout();
+    }
+  },1000);
+}
+
+function onTimeout(){
+  if(locked) return;
+  lockAnswers();
+  revealCorrect();
+  setTimeout(nextStep, 900);
+}
+
+function handleAnswer(idx, el){
+  if(locked) return;
+  clearInterval(timer);
+  lockAnswers();
+
+  if(idx === questions[totalIndex].c){
+    el.classList.add("correct");
+    scoreTotal++;
+    scoreChallenge++;
+    qs("scoreInfo").innerText = "درجتك: " + scoreTotal + " / " + TOTAL;
+  }else{
+    el.classList.add("wrong");
+    revealCorrect();
+  }
+  setTimeout(nextStep, 800);
+}
+
+function nextStep(){
+  totalIndex++;
+  inChallengeIndex++;
+
+  if(totalIndex >= TOTAL){
+    showFinal();
+    return;
+  }
+
+  if(inChallengeIndex >= PER_CHALLENGE){
+    showBreak();
+    return;
+  }
+
+  showQuestion();
+}
+
+function showBreak(){
+  clearInterval(timer);
+
+  const cNum = challengeIndex + 1;
+  const isLast = (cNum === CHALLENGES);
+
+  qs("breakTitle").innerText = "👏 أحسنت يا نجم ⭐";
+  applyDir(qs("breakTitle"), qs("breakTitle").innerText);
+
+  qs("breakMsg").innerText = isLast
+    ? "خلصت كل التحديات! جاهز تشوف نتيجتك؟ 🎉"
+    : "هنكمل يا نجم ON POINT math ولا هتكسل؟ 😄";
+  applyDir(qs("breakMsg"), qs("breakMsg").innerText);
+
+  qs("challengeScoreLine").innerText = scoreChallenge + " / " + PER_CHALLENGE;
+  qs("totalScoreLine").innerText = scoreTotal + " / " + TOTAL;
+
+  qs("continueBtn").innerText = isLast ? "عرض النتيجة النهائية ✅" : "نكمل التحدّي اللي بعده 🔥";
+
+  showCard("breakCard");
+}
+
+function continueAfterBreak(){
+  const cNum = challengeIndex + 1;
+  if(cNum >= CHALLENGES){
+    showFinal();
+    return;
+  }
+
+  challengeIndex++;
+  inChallengeIndex = 0;
+  scoreChallenge = 0;
+
+  showCard("quizCard");
+  showQuestion();
+}
+
+function showFinal(){
+  clearInterval(timer);
+
+  const msg = "برافو " + student + " 🎉 أنت خلصت 100 سؤال!";
+  qs("finalMsg").innerText = msg;
+  applyDir(qs("finalMsg"), msg);
+
+  qs("finalScore").innerText = scoreTotal + " / " + TOTAL;
+
+  showCard("finalCard");
+}
+
+/* ====== ربط الأزرار ====== */
+qs("startBtn").onclick = startGame;
+qs("restartBtn1").onclick = resetAll;
+qs("restartBtn2").onclick = resetAll;
+qs("continueBtn").onclick = continueAfterBreak;
+
+qs("studentName").addEventListener("keydown", (e)=>{
+  if(e.key === "Enter") startGame();
+});
+</script>
+</body>
+</html>
